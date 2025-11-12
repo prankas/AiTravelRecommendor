@@ -48,7 +48,7 @@ def amenities_rating(spark, amenities_pref, newh_df):
 
 def model_train(spark, usr_rating):
     ## Adding new user info to original dataset for training
-    u_id_df = spark.read.json('project/u_id_df')
+    u_id_df = spark.read.json('etl/u_id_df')
     u_id_df.createOrReplaceTempView('u_id_df')
     
     uid_count = u_id_df.select("user_id").distinct().count()
@@ -95,7 +95,7 @@ def get_hotel_recc(spark, usrid_s2):
     get_attid = recomm_df.withColumn("att_id",functions.col("recommendations.att_id")).withColumn("rating",functions.col("recommendations.rating"))
     get_attid.createOrReplaceTempView("get_attid")
     
-    u_id_df = spark.read.json('project/u_id_df')
+    u_id_df = spark.read.json('etl/u_id_df')
     u_id_df.createOrReplaceTempView('u_id_df')
     u_tempdf = spark.sql("SELECT u_id_df.id FROM u_id_df INNER JOIN get_attid on u_id_df.att_id=get_attid.att_id")
     

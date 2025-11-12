@@ -76,7 +76,7 @@ def filter_df(filename, user, low, high, province, att_df):
     recc_df.columns = ['attraction_id', 'att_name', 'att_cat', 'att_price', 'score']
     recommendation = att_df[['attraction_id','name','category','city','latitude','longitude','price','province', 'rating']].set_index('attraction_id').join(recc_df[['attraction_id','score']].set_index('attraction_id'), how="inner").reset_index().sort_values("score",ascending=False)
     
-    filtered = recommendation[(recommendation.province == province) & (recommendation.price >= low) & (recommendation.price >= low)]
+    filtered = recommendation[(recommendation.province == province) & (recommendation.price >= low) & (recommendation.price <= high)]
     url = pd.read_json('outputs/attractions_cat.json',orient='records')
     url['id'] = url.index
     with_url = filtered.set_index('attraction_id').join(url[['id','attraction']].set_index('id'), how="inner")
@@ -110,7 +110,7 @@ def get_image(name):
 
 def top_recc(with_url, final):
     i=0
-    while(1):
+    while i < len(with_url):
         first_recc = with_url.iloc[[i]]
         if(first_recc['name'].values.T[0] not in final['name']):
             final['name'].append(first_recc['name'].values.T[0])
@@ -122,6 +122,8 @@ def top_recc(with_url, final):
             return final
         else:
             i+=1
+    # If no unique attraction found, return final as-is
+    return final
 
 def find_closest(with_url, loc, tod, final):
     syns1 = wordnet.synsets("evening")
@@ -132,7 +134,7 @@ def find_closest(with_url, loc, tod, final):
         distance.append(math.sqrt((loc[0]-i[0])**2 + (loc[1]-i[1])**2))
     with_dist = with_url
     with_dist["distance"] = distance
-    sorted_d = with_dist.sort_values(['distance','price'], ascending=['True','False'])
+    sorted_d = with_dist.sort_values(['distance','price'], ascending=[True, False])
     if tod == "Evening":
         mask = sorted_d.name.apply(lambda x: any(j in x for j in evening))
     else:

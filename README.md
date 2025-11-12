@@ -1,11 +1,19 @@
-# Intelligent Travel Recommendation System <br />
-<br />
-Video demo: https://youtu.be/V635gdcw1h0 <br />
-Project Report: report.pdf <br />
-Poster: poster.pdf
+# 🌍 AI-Based Travel Recommendation System
 
-# Objective:
-To provide a tailor made plan consisting of possible places to stay, attractions to visit and restaurants to eat at for the entire duration of travel. We recommend restaurants separately for each meal of the day (breakfast, lunch and dinner) and provide two recommendations per meal per day. We also recommend five possible stay options (hotels) for your travel alongside possible attractions to view. Attractions are recommended based on timing, (i.e) which ones to view during the day and which ones are better off at night. Again we provide two attraction recommendations per timing per day for the entire duration of travel.
+An intelligent travel planning system that provides personalized recommendations for restaurants, attractions, and points of interest in any city. The system analyzes user preferences (budget, cuisine, activity interests) and suggests places to visit, eat, and explore, with route optimization and real-time weather/traffic adaptation.
+
+**Video demo:** https://youtu.be/V635gdcw1h0  
+**Project Report:** report.pdf  
+**Poster:** poster.pdf
+
+## 🎯 Objective
+
+To provide a tailor-made travel plan consisting of:
+- **Hotels** - 5 recommended stay options based on amenities
+- **Attractions** - Personalized recommendations based on timing (morning/evening) and preferences
+- **Restaurants** - 2 recommendations per meal (breakfast, lunch, dinner) per day
+- **Route Optimization** - Most efficient travel paths between locations
+- **Real-time Adaptation** - Weather and traffic APIs for enhanced planning
 
 # Project Overview:
 We have used three different recommender systems (one each for attractions, hotels and restaurants).

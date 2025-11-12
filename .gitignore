@@ -1,0 +1,72 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+api_keys.env
+*.env
+
+# Data files (large)
+*.parquet
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# Model files (large)
+mf_models/
+rbm_models/
+recommendations/
+*.pkl
+*.model
+
+# Downloads
+downloads/
+*.jpg
+*.png
+*.jpeg
+*.gif
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+test_output.html
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Python virtual environment
+venv/
+.venv/
+
